@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Application History{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h1>Application History</h1>
+    <p>View all submitted education loan applications.</p>
+
+    {% if records %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>College</th>
+                    <th>Loan Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.student_name }}</td>
+                    <td>{{ record.course }}</td>
+                    <td>{{ record.college }}</td>
+                    <td>₹{{ record.loan_amount }}</td>
+                    <td>{{ record.prediction }}</td>
+                    <td>{{ record.application_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <p class="empty-message">
+            No applications submitted yet.
+        </p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

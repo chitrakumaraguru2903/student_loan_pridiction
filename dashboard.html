@@ -1,0 +1,451 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SMART LOAN{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard {
+        color: #24364b;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(120deg, #073b75, #1266ad);
+        color: white;
+        padding: 35px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .welcome-banner h2 {
+        font-weight: 700;
+    }
+
+    .welcome-banner p {
+        color: #e2efff;
+        margin-bottom: 0;
+    }
+
+    .section-heading {
+        color: #073b75;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e6edf5;
+        border-radius: 10px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        transition: .25s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(0,0,0,.08);
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: #eaf3fc;
+        color: #07549b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 29px;
+        font-weight: 700;
+        color: #073b75;
+    }
+
+    .stat-label {
+        color: #6c7c8f;
+        font-size: 14px;
+    }
+
+    .action-card {
+        display: block;
+        text-decoration: none;
+        color: #26364a;
+        background: white;
+        border: 1px solid #e5edf5;
+        padding: 25px;
+        border-radius: 10px;
+        height: 100%;
+        transition: .25s;
+    }
+
+    .action-card:hover {
+        border-color: #1266ad;
+        color: #073b75;
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0,0,0,.07);
+    }
+
+    .action-icon {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .action-card h5 {
+        font-weight: 700;
+    }
+
+    .dashboard-panel {
+        background: white;
+        border: 1px solid #e5edf5;
+        border-radius: 10px;
+        padding: 25px;
+        height: 100%;
+    }
+
+    .process-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .step-circle {
+        background: #eaf3fc;
+        color: #07549b;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .info-box {
+        background: #edf5fc;
+        border-left: 4px solid #1266ad;
+        padding: 20px;
+        border-radius: 6px;
+    }
+
+    .custom-btn {
+        background: #073b75;
+        color: white;
+        border: none;
+        padding: 11px 23px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .custom-btn:hover {
+        background: #1266ad;
+        color: white;
+    }
+
+    .table thead th {
+        background: #edf4fb;
+        color: #073b75;
+        font-size: 14px;
+    }
+
+    .dashboard-section {
+        margin-bottom: 35px;
+    }
+</style>
+
+
+<div class="dashboard">
+
+    <!-- WELCOME SECTION -->
+
+    <section class="welcome-banner">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-light text-primary mb-3">
+                    EDUCATION LOAN PORTAL
+                </span>
+
+                <h2>Welcome to SMART LOAN</h2>
+
+                <p class="mt-2">
+                    Your digital platform for education loan
+                    information and preliminary eligibility prediction.
+                </p>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('apply') }}"
+                       class="btn btn-light text-primary fw-bold px-4">
+                        Apply for Loan →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-center mt-4 mt-md-0">
+                <div style="font-size:85px;">🎓</div>
+                <h5>Empowering Education</h5>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="dashboard-section">
+
+        <h4 class="section-heading">Dashboard Overview</h4>
+
+        <div class="row g-3">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number">
+                        {{ total_applications|default(0) }}
+                    </div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon">📨</div>
+                    <div class="stat-number">
+                        {{ submitted_applications|default(0) }}
+                    </div>
+                    <div class="stat-label">Submitted Applications</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number">
+                        {{ eligible_applications|default(0) }}
+                    </div>
+                    <div class="stat-label">Eligible Predictions</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-number">
+                        {{ pending_applications|default(0) }}
+                    </div>
+                    <div class="stat-label">Pending Applications</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="dashboard-section">
+
+        <h4 class="section-heading">Quick Access</h4>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <a href="{{ url_for('apply') }}" class="action-card">
+                    <div class="action-icon">📝</div>
+                    <h5>Apply for Education Loan</h5>
+                    <p class="text-secondary mb-0">
+                        Submit your student and loan details
+                        through our application form.
+                    </p>
+                    <div class="mt-3 fw-bold text-primary">
+                        Start Application →
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('history') }}" class="action-card">
+                    <div class="action-icon">📂</div>
+                    <h5>Application History</h5>
+                    <p class="text-secondary mb-0">
+                        Review your previously submitted
+                        education loan applications.
+                    </p>
+                    <div class="mt-3 fw-bold text-primary">
+                        View History →
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('about') }}" class="action-card">
+                    <div class="action-icon">🎓</div>
+                    <h5>Education Loan Information</h5>
+                    <p class="text-secondary mb-0">
+                        Explore loan guidelines, documents
+                        and eligibility information.
+                    </p>
+                    <div class="mt-3 fw-bold text-primary">
+                        Explore More →
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- APPLICATION PROCESS -->
+
+    <section class="dashboard-section">
+
+        <div class="row g-3">
+
+            <div class="col-lg-7">
+                <div class="dashboard-panel">
+
+                    <h4 class="section-heading">
+                        Application Process
+                    </h4>
+
+                    <div class="process-step">
+                        <div class="step-circle">1</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Explore Loan Information
+                            </h6>
+                            <p class="text-secondary mb-0">
+                                Understand education loan guidelines
+                                and requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-circle">2</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Submit Application
+                            </h6>
+                            <p class="text-secondary mb-0">
+                                Enter the required student and
+                                loan information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-circle">3</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Machine Learning Prediction
+                            </h6>
+                            <p class="text-secondary mb-0">
+                                Receive a preliminary prediction
+                                based on the trained model.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="process-step mb-0">
+                        <div class="step-circle">4</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Review Application
+                            </h6>
+                            <p class="text-secondary mb-0">
+                                Check your saved application
+                                information and follow up with
+                                the relevant lender.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- IMPORTANT INFORMATION -->
+
+            <div class="col-lg-5">
+                <div class="dashboard-panel">
+
+                    <h4 class="section-heading">
+                        Important Information
+                    </h4>
+
+                    <div class="info-box mb-3">
+                        <h6 class="fw-bold text-primary">
+                            📌 Before Applying
+                        </h6>
+
+                        <p class="mb-0">
+                            Keep your academic details,
+                            admission information and
+                            relevant financial details ready.
+                        </p>
+                    </div>
+
+                    <div class="info-box mb-3">
+                        <h6 class="fw-bold text-primary">
+                            🤖 ML Prediction
+                        </h6>
+
+                        <p class="mb-0">
+                            The prediction is an estimate
+                            generated by the trained model.
+                            It is not an official loan approval.
+                        </p>
+                    </div>
+
+                    <div class="info-box">
+                        <h6 class="fw-bold text-primary">
+                            🏦 Bank Verification
+                        </h6>
+
+                        <p class="mb-0">
+                            Final loan approval depends on
+                            the respective bank's rules
+                            and verification process.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL SECTION -->
+
+    <section class="dashboard-section">
+        <div class="text-center p-4 bg-white border rounded">
+
+            <h4 class="section-heading mb-2">
+                Plan Your Educational Future
+            </h4>
+
+            <p class="text-secondary">
+                Explore the education loan application process
+                and make informed decisions about your studies.
+            </p>
+
+            <a href="{{ url_for('apply') }}" class="custom-btn">
+                Get Started →
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+    

@@ -1,0 +1,11 @@
+family_income,academic_percentage,total_fees,loan_amount,existing_loan,loan_status
+300000,85,500000,400000,0,Eligible
+200000,75,600000,500000,0,Eligible
+150000,60,700000,600000,1,Not Eligible
+450000,90,800000,600000,0,Eligible
+180000,55,400000,350000,1,Not Eligible
+350000,80,650000,500000,0,Eligible
+120000,50,500000,450000,1,Not Eligible
+500000,92,900000,700000,0,Eligible
+250000,70,550000,450000,0,Eligible
+100000,45,800000,750000,1,Not Eligible

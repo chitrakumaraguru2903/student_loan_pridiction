@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Education Loan{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h2>SMART LOAN</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/apply">Check Eligibility</a>
+            <a href="/history">History</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        Smart Education Loan Eligibility Prediction System
+    </footer>
+
+</body>
+</html>
