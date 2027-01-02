@@ -1,4 +1,5 @@
 
+import os
 from flask import Flask, render_template, request
 import sqlite3
 import pandas as pd
@@ -6,12 +7,19 @@ import joblib
 
 app = Flask(__name__)
 
+# Get project folder path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load trained ML model
-model = joblib.load("loan_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "loan_model.pkl")
+model = joblib.load(MODEL_PATH)
+
+# Database path
+DATABASE_PATH = os.path.join(BASE_DIR, "database.db")
 
 
 def get_db_connection():
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -70,6 +78,10 @@ def create_database():
     conn.close()
 
 
+# IMPORTANT: Create database when Gunicorn imports this app
+create_database()
+
+
 @app.route("/")
 def dashboard():
     conn = get_db_connection()
@@ -124,12 +136,10 @@ def apply():
                 yearly + hostel + exam + other
             ) * duration
 
-            # Convert existing loan into numerical value
             existing_loan_value = (
                 1 if existing_loan == "Yes" else 0
             )
 
-            # Prepare ML input
             input_data = pd.DataFrame([{
                 "family_income": family_income,
                 "academic_percentage": academic,
@@ -138,10 +148,7 @@ def apply():
                 "existing_loan": existing_loan_value
             }])
 
-            # Generate ML prediction
-            prediction = model.predict(input_data)[0]
-
-            prediction = str(prediction)
+            prediction = str(model.predict(input_data)[0])
 
             conn = get_db_connection()
 
@@ -227,5 +234,4 @@ def about():
 
 
 if __name__ == "__main__":
-    create_database()
     app.run(debug=True)
